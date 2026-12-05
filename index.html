@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Elyse Hartnett Fine Art — A Window Into the Wild" />
   <meta property="og:description" content="Oil and watercolor paintings of the natural world and everyday wonder. Original work and archival fine art prints." />
-  <meta property="og:image" content="https://elysehartnett.com/assets/img/web/violet.jpg" />
+  <meta property="og:image" content="https://elysehartnett.com/assets/img/web/bison-1200.jpg" />
   <meta property="og:url" content="https://elysehartnett.com/" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -55,32 +55,53 @@
     </nav>
   </header>
 
-  <!-- 1 · HERO + EMAIL CAPTURE -->
-  <section class="hero">
-    <div class="hero__content">
-      <h1>A window into <em>the wild</em></h1>
-      <p class="hero__sub">Oil and watercolor paintings of the natural world and its everyday wonder.</p>
-      <p class="hero__sub hero__sub--2">Because the wild isn't only out there: it's the violet on the windowsill, the honeybee deep in a blossom, the first rain on a warm afternoon.</p>
+  <!-- 1 · HERO: the brand line + the new original (early access).
+       Phones: the first screen shows the heading, the painting as large as fits, and its title and medium; the dates,
+       signup and intro lines follow as you scroll. Desktop: text on the left, the painting filling the screen height
+       on the right. The form posts to the same "newsletter" list as the other signup forms (Netlify Forms + MailerLite,
+       see main.js). -->
+  <section class="hero hero--release" id="early-access">
+    <div class="hero__fold">
+      <div class="hero__head">
+        <h1>A window into <em>the wild</em></h1>
+      </div>
 
-      <div class="signup" id="signup">
-        <p class="eyebrow on-dark signup__eyebrow">Now available as a print</p>
-        <p class="signup__label">Frieda's African Violets</p>
-        <p class="signup__body">Named for my great-grandmother, Frieda — a midwife, an entrepreneur, and a grower of African violets. She built the life she wanted at a time when that wasn't a given. My mom always kept violets. Now I do too.</p>
-        <p class="signup__body">Archival prints are ready now — you'll find Frieda's African Violets in <a href="shop.html" style="border-bottom:1px solid currentColor">the shop</a>. Leave your email and you'll be the first to know about new work, along with a little of the story behind it.</p>
-        <form class="signup__form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-confirm="You're on the list. I'll be in touch with new work and the occasional note from the studio.">
-          <input type="hidden" name="form-name" value="newsletter" />
-          <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
-          <input type="email" name="email" placeholder="Your email address" required aria-label="Your email address" />
-          <button class="btn" type="submit">Be the first to know</button>
-        </form>
-        <p class="signup__note">No spam — just new work and the occasional note from the studio.</p>
+      <div class="hero__media">
+        <figure class="hero__frame">
+          <a href="assets/img/web/bison-1600.jpg" data-lightbox aria-label="View the painting larger">
+            <img src="assets/img/web/bison-1200.jpg"
+                 srcset="assets/img/web/bison-800.jpg 800w, assets/img/web/bison-1200.jpg 1200w, assets/img/web/bison-1600.jpg 1600w"
+                 sizes="(max-width: 900px) 92vw, 46vw"
+                 width="1200" height="1543" fetchpriority="high"
+                 alt="Holding Ground, an oil painting by Elyse Hartnett of a lone bison standing in deep snow in Yellowstone, with a snow-covered mountain and a pale winter sky behind it" />
+          </a>
+        </figure>
+      </div>
+
+      <div class="release release__head">
+        <p class="eyebrow on-dark signup__eyebrow release__eyebrow">New original</p>
+        <h2 class="release__title"><em>Holding Ground</em>, 2026</h2>
+        <p class="release__detail">Oil on canvas · 14 × 18 in</p>
       </div>
     </div>
 
-    <div class="hero__media">
-      <figure class="hero__frame">
-        <img src="assets/img/web/violet.jpg" alt="Frieda's African Violets — an oil painting of pale violet blooms and deep green leaves against a dark ground, by Elyse Hartnett" />
-      </figure>
+    <div class="release release__body">
+      <ul class="release__dates">
+        <li><span class="release__k">Early access</span> · Monday, December 14</li>
+        <li><span class="release__k">Public release</span> · Tuesday, December 15</li>
+      </ul>
+      <p class="release__note">List members receive a private link 24 hours before public release.</p>
+      <form class="signup__form release__form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-confirm="You're on the list. Watch for your private link on December 14.">
+        <input type="hidden" name="form-name" value="newsletter" />
+        <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <input type="email" name="email" placeholder="Your email address" required aria-label="Your email address" autocomplete="email" />
+        <button class="btn" type="submit">Join the early access list</button>
+      </form>
+    </div>
+
+    <div class="hero__intro">
+      <p class="hero__sub">Oil and watercolor paintings of the natural world and its everyday wonder.</p>
+      <p class="hero__sub hero__sub--2">Because the wild isn't only out there: it's the violet on the windowsill, the honeybee deep in a blossom, the first rain on a warm afternoon.</p>
     </div>
   </section>
 

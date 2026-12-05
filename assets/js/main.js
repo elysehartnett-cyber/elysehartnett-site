@@ -8,6 +8,7 @@
   var solidAt = hero ? hero.offsetHeight - 90 : 24;
   function onScroll() {
     if (!nav) return;
+    nav.classList.toggle("is-scrolled", window.scrollY > 24);
     nav.classList.toggle("is-solid", window.scrollY > solidAt);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -77,8 +78,10 @@
     }).join("&");
   }
   // Newsletter signups also flow into MailerLite (fire-and-forget; Netlify is the source of truth).
+  // Only from the live site, so test signups on a preview copy never reach the real list.
+  var IS_LIVE = /(^|\.)elysehartnett\.com$/.test(location.hostname);
   function sendToMailerLite(email) {
-    if (!email) return;
+    if (!email || !IS_LIVE) return;
     var body = "fields[email]=" + encodeURIComponent(email) + "&ml-submit=1&anticsrf=true";
     fetch(ML_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).catch(function () {});
   }
