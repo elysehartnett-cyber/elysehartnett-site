@@ -70,27 +70,19 @@
     });
   });
 
-  /* ---- forms: post to Netlify (storage) + MailerLite (newsletter), show inline confirmation ---- */
-  var ML_ENDPOINT = "https://assets.mailerlite.com/jsonp/2421833/forms/189864220532148078/subscribe";
+  /* ---- forms: post to Netlify Forms, show inline confirmation ----
+     Newsletter signups reach MailerLite from Netlify's side (netlify/functions/submission-created.mjs), not from
+     the visitor's browser. */
   function encode(data) {
     return Object.keys(data).map(function (k) {
       return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]);
     }).join("&");
-  }
-  // Newsletter signups also flow into MailerLite (fire-and-forget; Netlify is the source of truth).
-  // Only from the live site, so test signups on a preview copy never reach the real list.
-  var IS_LIVE = /(^|\.)elysehartnett\.com$/.test(location.hostname);
-  function sendToMailerLite(email) {
-    if (!email || !IS_LIVE) return;
-    var body = "fields[email]=" + encodeURIComponent(email) + "&ml-submit=1&anticsrf=true";
-    fetch(ML_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).catch(function () {});
   }
   document.querySelectorAll("form[data-netlify]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      if (form.getAttribute("name") === "newsletter") sendToMailerLite(data.email);
       var confirmMsg = form.getAttribute("data-confirm") || "Thank you — I'll be in touch.";
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode(data) })
         .then(function () { showConfirm(form, confirmMsg); })
