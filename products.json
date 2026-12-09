@@ -11,7 +11,48 @@
     "enabled": true,
     "_note": "Stripe Tax on with California registration; automatic_tax + tangible-goods tax code applied at checkout. California only — Stripe collects only where registered."
   },
+  "original": {
+    "_note": "The one-of-a-kind original. Sold only through its own page and netlify/functions/original.mjs (one buyer at a time, 30-minute hold, Sold once paid), never through the cart. Set sold to true to show Sold by hand (e.g. an in-person sale). Remove the December gift line from checkoutNote on Jan 1.",
+    "id": "holding-ground",
+    "page": "holding-ground.html",
+    "name": "Holding Ground — original oil painting, 14 × 18 in",
+    "shortName": "Holding Ground",
+    "priceCents": 120000,
+    "image": "assets/img/web/holding-ground-square.jpg",
+    "cardImages": ["assets/img/web/holding-ground-800.jpg", "assets/img/web/holding-ground-face.jpg"],
+    "earlyAccessAt": "2026-12-14T09:00:00-08:00",
+    "publicAt": "2026-12-15T09:00:00-08:00",
+    "listedFrom": "2026-12-01T00:00:00-08:00",
+    "holdMinutes": 30,
+    "countries": ["US"],
+    "sold": false,
+    "shippingLabel": "Free insured shipping (US) · ships the week of January 4",
+    "checkoutDescription": "Oil on canvas, 2026. Ready to hang, with a signed certificate of authenticity.",
+    "checkoutNote": "Ships the week of January 4, once the varnish has fully cured. Order in December and you'll also receive a signed print of Holding Ground, matted to 16 × 20, as a gift."
+  },
   "products": [
+    {
+      "id": "print-holding-ground",
+      "active": false,
+      "category": "large",
+      "categoryLabel": "Signed print, matted to 16×20",
+      "name": "Holding Ground — Signed Print, Matted to 16×20",
+      "shortName": "Holding Ground",
+      "priceCents": 6500,
+      "stock": 10,
+      "images": ["assets/img/web/holding-ground-800.jpg", "assets/img/web/holding-ground-face.jpg", "assets/img/web/holding-ground-mountain.jpg"],
+      "short": "A lone bison, completely at home in the Yellowstone snow. A signed print of my oil painting, matted to 16 × 20.",
+      "description": "On my first trip with my husband, visiting family in Montana, we drove into Yellowstone in early March. Everything was snow and silence, and then there was a bison, alone and unhurried, completely at home in the cold.\n\nHolding Ground is about that kind of quiet strength: being at home in yourself, and meeting the stillness of winter as an invitation rather than something to wait out.\n\nOrders placed December 18–30 ship the first week of January.",
+      "specs": [
+        "Archival giclée print of the original oil painting, on Enhanced Matte 192 gsm paper",
+        "11×14 print, image about 10 × 12⅞ in with a ½ in white border",
+        "Matted to 16×20 (10½ × 13½ in window), with backing board and clear bag",
+        "Signed and titled in pencil",
+        "Fits a standard 16×20 frame — frame not included",
+        "Printed locally in San Diego",
+        "Reference photo by my cousin, Devon Bernhagen"
+      ]
+    },
     {
       "id": "print-hummingbird",
       "active": true,

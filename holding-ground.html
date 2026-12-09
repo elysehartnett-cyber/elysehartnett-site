@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holding Ground, original oil painting — Elyse Hartnett Fine Art</title>
+  <meta name="description" content="Holding Ground, an original oil painting by Elyse Hartnett of a lone bison in the Yellowstone snow. Oil on canvas, 14 × 18 in." />
+  <!-- Unlisted: not in the nav, the shop grid (until Dec 15) or the sitemap, and kept out of search results. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Link previews (email, Instagram DMs, texts) -->
+  <meta property="og:type" content="product" />
+  <meta property="og:title" content="Holding Ground, an original oil painting by Elyse Hartnett" />
+  <meta property="og:description" content="A lone bison, completely at home in the Yellowstone snow. Oil on canvas, 14 × 18 in." />
+  <meta property="og:image" content="https://elysehartnett.com/assets/img/web/holding-ground-1200.jpg" />
+  <meta property="og:url" content="https://elysehartnett.com/holding-ground" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <header class="nav nav--light" id="nav">
+    <a class="nav__brand" href="index.html">
+      <span class="nav__brand-name">Elyse Hartnett</span>
+      <span class="nav__brand-sub">Fine Art</span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="original wrap">
+    <div class="original__banner" id="origBanner" role="status" hidden></div>
+
+    <div class="original__grid">
+      <!-- gallery: tap the big image for the next view; thumbnails jump straight to one -->
+      <section class="original__media" aria-label="Images of the painting">
+        <div class="original__stage" id="origStage">
+          <img class="original__img is-active" src="assets/img/web/holding-ground-1200.jpg"
+               srcset="assets/img/web/holding-ground-800.jpg 800w, assets/img/web/holding-ground-1200.jpg 1200w, assets/img/web/holding-ground-1600.jpg 1600w"
+               sizes="(max-width: 900px) 92vw, 52vw" width="1200" height="1543" fetchpriority="high"
+               alt="Holding Ground, an oil painting by Elyse Hartnett of a lone bison standing in deep snow in Yellowstone, with a snow-covered mountain and a pale winter sky behind it" />
+          <img class="original__img" src="assets/img/web/holding-ground-face.jpg" width="960" height="1200" loading="lazy"
+               alt="Detail: the bison's face and horns, its brown coat lit gold along the hump" />
+          <img class="original__img" src="assets/img/web/holding-ground-mountain.jpg" width="1200" height="800" loading="lazy"
+               alt="Detail: the snow-covered mountain in blue winter light behind the bison" />
+          <img class="original__img" src="assets/img/web/holding-ground-room.jpg" width="1200" height="1200" loading="lazy"
+               data-caption="Shown at actual size in a floater frame. Frame not included."
+               alt="Holding Ground hanging on a warm white wall in a thin oak floater frame, above a wood cabinet with a white vase of dried leaves and a stack of books" />
+          <img class="original__img" src="assets/img/web/holding-ground-artist.jpg" width="960" height="1200" loading="lazy"
+               alt="Elyse Hartnett smiling and holding Holding Ground in front of a wall of green ivy" />
+          <button class="original__nav original__nav--prev" type="button" data-nav="-1" aria-label="Previous image">&#8249;</button>
+          <button class="original__nav original__nav--next" type="button" data-nav="1" aria-label="Next image">&#8250;</button>
+        </div>
+        <p class="original__caption" id="origCaption" hidden></p>
+        <div class="original__thumbs" id="origThumbs"></div>
+      </section>
+
+      <section class="original__info">
+        <p class="eyebrow">Original oil painting</p>
+        <h1 class="original__title"><em>Holding Ground</em></h1>
+        <p class="original__meta">2026 · Oil on canvas · 14 × 18 in</p>
+        <p class="original__price" id="origPrice">$1,200</p>
+
+        <!-- Buy area: original.js fills this in from /api/original (opens Dec 14, on hold, sold) -->
+        <div class="original__buy" id="origBuy">
+          <button class="btn original__btn" type="button" id="origBtn" disabled>Opens Monday, December 14 · 9 am PT</button>
+          <p class="original__status" id="origStatus">Early access for my email list. Opens to everyone Tuesday, December 15 at 9 am PT.</p>
+          <p class="original__status original__hold" id="origHold">Clicking Buy holds the painting for you for 30 minutes while you check out. If you go back or leave without paying, it's released for the next person.</p>
+        </div>
+
+        <ul class="original__facts">
+          <li>Free insured shipping within the US</li>
+          <li>Ships the week of January 4, once the varnish has fully cured</li>
+          <li>Ready to hang, with D-rings and wire</li>
+          <li>Signed certificate of authenticity</li>
+          <li>One of a kind</li>
+        </ul>
+
+        <div class="original__gift">
+          <p class="original__gift-k">December gift</p>
+          <p>Order the original in December and you'll also receive a signed print of <em>Holding Ground</em>, matted to 16 × 20, as a gift. Keep it, or give it to someone you love.</p>
+        </div>
+
+        <p class="original__intl">Outside the US? <a href="mailto:elysehartnett@gmail.com?subject=Holding%20Ground">Email me.</a></p>
+      </section>
+    </div>
+
+    <section class="original__story prose" aria-label="The story of the painting">
+      <p>On my first trip with my husband, visiting family in Montana, we drove into Yellowstone in early March. Everything was snow and silence, and then there was a bison, alone and unhurried, completely at home in the cold.</p>
+      <p>Winter is the quiet season. The landscape softens under fresh snow, the noise drops away, and there's room to turn inward and plant the seeds of who we want to become. The bison seemed to know this. It stood steady, at ease in its own company.</p>
+      <p><em>Holding Ground</em> is about that kind of quiet strength: being at home in yourself, and meeting the stillness of winter as an invitation rather than something to wait out.</p>
+      <p>It's also a story of return. In 1902, only 23 wild bison were left in Yellowstone. Through protection and decades of care, the herd now numbers in the thousands, one of the great comebacks in American conservation. What holds its ground through the hard seasons is what returns in the spring.</p>
+      <p class="original__credit"><em>Reference photo by my cousin, Devon Bernhagen.</em></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__cta">
+        <span class="eyebrow on-dark">The studio list</span>
+        <h3 class="footer__cta-title">First look at new work</h3>
+        <p class="footer__cta-sub">New work, prints, and a little of the story behind them.</p>
+        <form class="footer__signup" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-confirm="You're on the list — thank you.">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+          <div class="footer__signup-row">
+            <input id="f-email" type="email" name="email" placeholder="Your email address" required aria-label="Your email" />
+            <button class="btn" type="submit">Join the list</button>
+          </div>
+        </form>
+      </div>
+      <div class="footer__top">
+        <p class="footer__brandline">A window into the wild: paintings of the natural world and everyday wonder.</p>
+        <nav class="footer__nav">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer__legal">
+        <a href="refund.html">Refund Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Elyse Hartnett Fine Art</span>
+        <a href="mailto:elysehartnett@gmail.com">elysehartnett@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/original.js"></script>
+</body>
+</html>

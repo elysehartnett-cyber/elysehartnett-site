@@ -97,6 +97,32 @@
     form.replaceWith(note);
   }
 
+  /* ---- homepage hero: switch from "early access" to "available now" (or "sold") ----
+     The server decides, from its own clock and Stripe: /api/original says whether the public release time
+     (Tue Dec 15, 9 am PT) has passed and whether the painting has sold. Until then the page stays as written. */
+  var releaseBody = document.querySelector(".hero--release .release__body");
+  if (releaseBody && window.fetch) {
+    fetch("/api/original", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (s) {
+        if (!s || !s.state) return;
+        var dates = releaseBody.querySelector(".release__dates");
+        var note = releaseBody.querySelector(".release__note");
+        var form = releaseBody.querySelector("form");
+        if (s.state === "sold") {
+          if (dates) dates.outerHTML = '<p class="release__now">Sold. Thank you.</p>';
+          if (note) note.textContent = "Join the list to see the next original first.";
+          var b = form && form.querySelector("button"); if (b) b.textContent = "Join the list";
+          if (form) form.setAttribute("data-confirm", "You're on the list. Thank you.");
+        } else if (s.public) {
+          if (dates) dates.outerHTML = '<p class="release__now">Available now</p>';
+          if (note) note.textContent = "Original oil painting, $1,200, with free insured shipping in the US.";
+          if (form) form.outerHTML = '<a class="btn release__cta" href="holding-ground.html">View the painting</a>';
+        }
+      })
+      .catch(function () {});
+  }
+
   /* ---- protect artwork: block right-click "Save image", dragging, and iOS long-press-save on images ----
      Targets images only, so normal right-click on text/links still works. A light deterrent, not a lock;
      the real protection is that images are served at web resolution, too small for a quality print. */

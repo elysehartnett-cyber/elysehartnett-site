@@ -652,3 +652,77 @@ body.noscroll { overflow: hidden; }
   .hero--release .hero__head h1 { font-size: 1.75rem; }
   .hero--release .hero__media { min-height: 160px; }
 }
+
+/* ========================================================
+   ORIGINAL PAINTING PAGE (holding-ground.html)
+   Desktop: the gallery on the left, title, price, buy button and details on the right; the story below.
+   Phones: gallery first, then the details and the story.
+   ======================================================== */
+.original { padding-top: clamp(6.5rem, 13vh, 9rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+.original__banner { margin-bottom: 1.6rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-left: 3px solid var(--gold); background: #fbf7ee; font-size: .98rem; border-radius: 2px; }
+.original__banner.is-success { border-left-color: #4f7a52; }
+.original__grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+
+.original__media { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: .8rem; }
+.original__stage { position: relative; display: flex; align-items: center; justify-content: center; background: #fbf7ee; padding: clamp(.8rem, 2vw, 1.4rem); border-radius: 2px; min-height: 0; }
+.original__img { display: none; width: auto; max-width: 100%; max-height: 78vh; margin: auto; cursor: pointer; box-shadow: 0 18px 40px -22px rgba(0,0,0,.45); }
+.original__img.is-active { display: block; }
+.original__nav { position: absolute; top: 50%; transform: translateY(-50%); width: 2.3rem; height: 2.3rem; border-radius: 999px; background: rgba(255,255,255,.7); border: 1px solid rgba(0,0,0,.05); color: var(--ink); font-size: 1.35rem; line-height: 1; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.1); z-index: 2; transition: opacity .25s var(--ease), background .2s var(--ease); }
+.original__nav:hover { background: rgba(255,255,255,.95); }
+.original__nav--prev { left: .5rem; }
+.original__nav--next { right: .5rem; }
+@media (hover: hover) {
+  .original__nav { opacity: 0; }
+  .original__stage:hover .original__nav, .original__nav:focus-visible { opacity: 1; }
+}
+@media (hover: none) { .original__nav { opacity: .55; width: 2.1rem; height: 2.1rem; } }
+.original__caption { text-align: center; font-size: .88rem; font-style: italic; color: var(--muted); margin: -.2rem 0 0; }
+.original__caption[hidden] { display: none; }
+.original__thumbs { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+.original__thumb { width: 58px; height: 58px; border: 1px solid var(--line); background: #fff; padding: 2px; opacity: .55; transition: opacity .2s var(--ease); }
+.original__thumb:hover { opacity: .85; }
+.original__thumb.is-active { opacity: 1; border: 2px solid var(--gold); }
+.original__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.original__info { padding-top: .4rem; }
+.original__title { font-size: clamp(2.6rem, 5.4vw, 4.2rem); margin: .5rem 0 .5rem; }
+.original__meta { color: var(--muted); font-size: 1.02rem; }
+.original__price { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.3rem); margin: 1.2rem 0 1.1rem; line-height: 1; }
+.original__sold { font-style: italic; color: var(--muted); }
+.original__buy { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.original__btn { width: 100%; max-width: 24rem; padding-block: 1.1em; font-size: .86rem; }
+.original__btn:disabled { background: transparent; color: var(--ink); border-color: var(--ink); cursor: default; opacity: .75; }
+.original__btn.is-sold:disabled { opacity: 1; }
+.original__status { font-size: .92rem; color: var(--muted); margin-top: .8rem; line-height: 1.55; }
+.original__status a { color: var(--gold-deep); border-bottom: 1px solid currentColor; }
+.original__status + .original__hold { margin-top: .45rem; }
+.original__status[hidden] { display: none; }
+.original__facts { list-style: none; padding: 1.4rem 0 0; }
+.original__facts li { font-size: .98rem; padding-left: 1.2rem; position: relative; margin-bottom: .55rem; }
+.original__facts li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+.original__gift { margin-top: 1.6rem; padding: 1.2rem 1.3rem; background: #fbf7ee; border: 1px solid var(--line); border-radius: 2px; }
+.original__gift-k { font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .45rem; }
+.original__gift p:not(.original__gift-k) { font-family: var(--serif); font-size: 1.22rem; line-height: 1.45; }
+.original__intl { margin-top: 1.3rem; font-size: .95rem; color: var(--muted); }
+.original__intl a { color: var(--gold-deep); border-bottom: 1px solid currentColor; }
+
+.original__story { max-width: 40rem; margin: clamp(3rem, 7vw, 5rem) auto 0; padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.original__story p { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.42rem); line-height: 1.6; margin-bottom: 1.3rem; }
+.original__story .original__credit { font-size: 1.05rem; color: var(--muted); margin-top: 1.8rem; }
+
+@media (max-width: 900px) {
+  .original__grid { grid-template-columns: 1fr; }
+  .original__media { position: static; }
+  .original__img { max-height: 64vh; }
+  .original__btn { max-width: none; }
+}
+
+/* shop: the original's card links to its page; inactive products show only in ?preview */
+.print__badge { align-self: flex-start; display: inline-block; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); border: 1px solid currentColor; padding: .15rem .5rem; border-radius: 2px; margin-bottom: .4rem; }
+.print.is-preview { outline: 2px dashed var(--gold); outline-offset: 6px; }
+.btn:disabled, .btn[disabled] { opacity: .55; cursor: default; }
+.btn:disabled:hover { background: var(--gold); border-color: var(--gold); }
+
+/* homepage hero after the public release (main.js switches it on from the server's clock) */
+.release__now { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 2.4vw, 1.9rem); color: var(--cream-text); margin-bottom: .4rem; }
+.release__cta { margin-top: 1.2rem; }

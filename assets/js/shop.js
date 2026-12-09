@@ -9,7 +9,15 @@
   var CATALOG = null;
   var byId = {};
 
+  // ?preview shows products that aren't switched on yet (e.g. a new print before its launch day), marked as
+  // previews and not buyable. The original painting gets its own card, linking to its page, from its public
+  // release time (or in ?preview).
+  var PREVIEW = /[?&]preview\b/.test(location.search);
+  var ORIGINAL_STATE = null;
+
   var GROUPS = [
+    { key: "large", label: "Matted 16×20 print",
+      sub: "An 11×14 giclée print with a white border, matted to 16×20 and signed. Ready for a standard 16×20 frame." },
     { key: "matted", label: "Matted 8×10 prints",
       sub: "8×10 giclée prints, matted to 11×14, signed. Ready for any standard frame." },
     { key: "framed", label: "Framed 4×6 prints",
@@ -37,7 +45,7 @@
     catch (e) { return []; }
   }
   function writeCart(cart) {
-    cart = cart.filter(function (i) { return i.qty > 0 && byId[i.id]; });
+    cart = cart.filter(function (i) { return i.qty > 0 && byId[i.id] && byId[i.id].active; });
     sessionStorage.setItem(CART_KEY, JSON.stringify(cart));
     renderCart();
     updateBadge();
@@ -51,7 +59,7 @@
     }, 0);
   }
   function addToCart(id, qty) {
-    var p = byId[id]; if (!p) return;
+    var p = byId[id]; if (!p || !p.active) return;
     qty = Math.max(1, qty || 1);
     var cart = readCart();
     var line = cart.filter(function (i) { return i.id === id; })[0];
@@ -71,8 +79,8 @@
   function renderShop() {
     var grid = el("shop-grid");
     if (!grid) return;
-    var active = CATALOG.products.filter(function (p) { return p.active; });
-    grid.innerHTML = GROUPS.map(function (g) {
+    var active = CATALOG.products.filter(function (p) { return p.active || PREVIEW; });
+    grid.innerHTML = originalGroupHtml() + GROUPS.map(function (g) {
       var items = active.filter(function (p) { return p.category === g.key; });
       if (!items.length) return "";
       return (
@@ -87,10 +95,40 @@
     }).join("");
   }
 
+  function originalGroupHtml() {
+    var o = CATALOG.original, s = ORIGINAL_STATE;
+    if (!o || !s || !(s.public || PREVIEW)) return "";
+    var sold = s.state === "sold";
+    var img0 = o.cardImages[0], img1 = o.cardImages[1] || img0;
+    return (
+      '<section class="shop-group">' +
+        '<div class="shop-group__head"><h2>The original</h2>' +
+          '<p>One of a kind, oil on canvas. Free insured shipping within the US.</p></div>' +
+        '<div class="grid-prints"><article class="print' + (s.public ? "" : " is-preview") + '">' +
+          '<a class="print__img" href="' + esc(o.page) + '" aria-label="View ' + esc(o.shortName) + '">' +
+            '<img src="' + esc(img0) + '" alt="' + esc(o.shortName) + ', original oil painting" loading="lazy" />' +
+            '<img class="pi-2" src="' + esc(img1) + '" alt="" loading="lazy" />' +
+          '</a>' +
+          (s.public ? "" : '<span class="print__badge">Preview · shows from Dec 15, 9 am PT</span>') +
+          '<h3 class="print__name">' + esc(o.shortName) + '</h3>' +
+          '<p class="print__meta">Original oil painting · 14 × 18 in</p>' +
+          '<div class="print__row">' +
+            '<span class="print__price">' + (sold ? "Sold" : money(o.priceCents)) + '</span>' +
+            '<a class="btn btn--buy" href="' + esc(o.page) + '">' + (sold ? "View" : "View the painting") + '</a>' +
+          '</div>' +
+        '</article></div>' +
+      '</section>'
+    );
+  }
+
   function cardHtml(p) {
     var img0 = p.images[0], img1 = p.images[1] || p.images[0];
+    var buy = p.active
+      ? '<button class="btn btn--buy" type="button" data-add="' + esc(p.id) + '">Add to cart</button>'
+      : '<button class="btn btn--buy" type="button" disabled>Preview only</button>';
     return (
-      '<article class="print" data-id="' + esc(p.id) + '">' +
+      '<article class="print' + (p.active ? "" : " is-preview") + '" data-id="' + esc(p.id) + '">' +
+        (p.active ? "" : '<span class="print__badge">Preview · hidden from the shop</span>') +
         '<button class="print__img" type="button" data-view="' + esc(p.id) + '" aria-label="View ' + esc(p.shortName) + '">' +
           '<img src="' + esc(img0) + '" alt="' + esc(p.shortName) + '" loading="lazy" />' +
           '<img class="pi-2" src="' + esc(img1) + '" alt="" loading="lazy" />' +
@@ -100,7 +138,7 @@
         (p.short ? '<p class="print__short">' + esc(p.short) + '</p>' : '') +
         '<div class="print__row">' +
           '<span class="print__price">' + money(p.priceCents) + '</span>' +
-          '<button class="btn btn--buy" type="button" data-add="' + esc(p.id) + '">Add to cart</button>' +
+          buy +
         '</div>' +
       '</article>'
     );
@@ -138,7 +176,9 @@
         '</div>' +
         '<div class="pmodal__buy">' +
           qtyStepperHtml(id, 1) +
-          '<button class="btn" type="button" data-add-modal="' + esc(id) + '">Add to cart</button>' +
+          (p.active
+            ? '<button class="btn" type="button" data-add-modal="' + esc(id) + '">Add to cart</button>'
+            : '<button class="btn" type="button" disabled>Preview only</button>') +
         '</div>' +
       '</div>';
     m.hidden = false;
@@ -323,6 +363,13 @@
       renderCart();
       updateBadge();
       handleReturn();
+      // the original's card appears from its public release (status comes from the server's clock)
+      if (data.original) {
+        fetch("/api/original", { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (s) { if (s && s.state) { ORIGINAL_STATE = s; renderShop(); } })
+          .catch(function () {});
+      }
     })
     .catch(function () {
       var grid = el("shop-grid");
