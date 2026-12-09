@@ -14,8 +14,11 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
-# Don't serve the function's source code as a static file
+# Don't serve the function's source code as a static file. force = true is needed because Netlify otherwise
+# serves a file that exists before looking at redirects. The functions themselves run from /.netlify/functions/
+# (reached through /api/*), which this rule doesn't touch.
 [[redirects]]
   from = "/netlify/*"
   to = "/shop.html"
   status = 404
+  force = true
