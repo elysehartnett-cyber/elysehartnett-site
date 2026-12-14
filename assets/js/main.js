@@ -137,6 +137,9 @@
           if (form) {
             form.setAttribute("data-confirm", "You're on the list, and early access is open now.");
             form.setAttribute("data-confirm-link", "holding-ground.html");
+            // On the live site Netlify strips data-netlify, so the inline handler above never attaches and the form
+            // posts natively. Netlify then shows the page named in action as its success page: the painting's page.
+            form.setAttribute("action", "/holding-ground");
           }
         }
       })
