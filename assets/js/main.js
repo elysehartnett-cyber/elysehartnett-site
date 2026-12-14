@@ -94,7 +94,19 @@
     note.className = "form-confirm";
     note.textContent = msg;
     note.style.cssText = "margin-top:1rem;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:inherit;";
-    form.replaceWith(note);
+    // During early access the homepage hero sets data-confirm-link, so people who join then get the painting's
+    // link right away (the early-access email has already gone out).
+    var link = form.getAttribute("data-confirm-link");
+    if (!link) { form.replaceWith(note); return; }
+    var box = document.createElement("div");
+    box.className = "form-confirm-box";
+    var a = document.createElement("a");
+    a.className = "btn release__cta";
+    a.href = link;
+    a.textContent = "View the painting";
+    box.appendChild(note);
+    box.appendChild(a);
+    form.replaceWith(box);
   }
 
   /* ---- homepage hero: switch from "early access" to "available now" (or "sold") ----
@@ -118,6 +130,14 @@
           if (dates) dates.outerHTML = '<p class="release__now">Available now</p>';
           if (note) note.textContent = "Original oil painting, $1,200, with free insured shipping in the US.";
           if (form) form.outerHTML = '<a class="btn release__cta" href="holding-ground.html">View the painting</a>';
+        } else if (s.earlyAccess) {
+          // Mon Dec 14, 9 am PT to the public release: the early-access email has gone out, so anyone joining now
+          // gets the link on the spot.
+          if (note) note.textContent = "Early access is open now. Join the list to get the link.";
+          if (form) {
+            form.setAttribute("data-confirm", "You're on the list, and early access is open now.");
+            form.setAttribute("data-confirm-link", "holding-ground.html");
+          }
         }
       })
       .catch(function () {});
