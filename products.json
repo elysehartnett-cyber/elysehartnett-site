@@ -18,6 +18,7 @@
     "name": "Holding Ground — original oil painting, 14 × 18 in",
     "shortName": "Holding Ground",
     "priceCents": 120000,
+    "meta": "Oil on canvas · 14 × 18 in",
     "image": "assets/img/web/holding-ground-square.jpg",
     "cardImages": ["assets/img/web/holding-ground-800.jpg", "assets/img/web/holding-ground-face.jpg"],
     "earlyAccessAt": "2026-12-14T09:00:00-08:00",

@@ -10,10 +10,8 @@
   var byId = {};
 
   // ?preview shows products that aren't switched on yet (e.g. a new print before its launch day), marked as
-  // previews and not buyable. The original painting gets its own card, linking to its page, from its public
-  // release time (or in ?preview).
+  // previews and not buyable. Originals have their own page (originals.html, assets/js/originals.js).
   var PREVIEW = /[?&]preview\b/.test(location.search);
-  var ORIGINAL_STATE = null;
 
   var GROUPS = [
     { key: "large", label: "Matted 16×20 print",
@@ -80,7 +78,7 @@
     var grid = el("shop-grid");
     if (!grid) return;
     var active = CATALOG.products.filter(function (p) { return p.active || PREVIEW; });
-    grid.innerHTML = originalGroupHtml() + GROUPS.map(function (g) {
+    grid.innerHTML = GROUPS.map(function (g) {
       var items = active.filter(function (p) { return p.category === g.key; });
       if (!items.length) return "";
       return (
@@ -93,32 +91,6 @@
         '</section>'
       );
     }).join("");
-  }
-
-  function originalGroupHtml() {
-    var o = CATALOG.original, s = ORIGINAL_STATE;
-    if (!o || !s || !(s.public || PREVIEW)) return "";
-    var sold = s.state === "sold";
-    var img0 = o.cardImages[0], img1 = o.cardImages[1] || img0;
-    return (
-      '<section class="shop-group">' +
-        '<div class="shop-group__head"><h2>The original</h2>' +
-          '<p>One of a kind, oil on canvas. Free insured shipping within the US.</p></div>' +
-        '<div class="grid-prints"><article class="print' + (s.public ? "" : " is-preview") + '">' +
-          '<a class="print__img" href="' + esc(o.page) + '" aria-label="View ' + esc(o.shortName) + '">' +
-            '<img src="' + esc(img0) + '" alt="' + esc(o.shortName) + ', original oil painting" loading="lazy" />' +
-            '<img class="pi-2" src="' + esc(img1) + '" alt="" loading="lazy" />' +
-          '</a>' +
-          (s.public ? "" : '<span class="print__badge">Preview · shows from Dec 15, 9 am PT</span>') +
-          '<h3 class="print__name">' + esc(o.shortName) + '</h3>' +
-          '<p class="print__meta">Original oil painting · 14 × 18 in</p>' +
-          '<div class="print__row">' +
-            '<span class="print__price">' + (sold ? "Sold" : money(o.priceCents)) + '</span>' +
-            '<a class="btn btn--buy" href="' + esc(o.page) + '">' + (sold ? "View" : "View the painting") + '</a>' +
-          '</div>' +
-        '</article></div>' +
-      '</section>'
-    );
   }
 
   function cardHtml(p) {
@@ -363,13 +335,6 @@
       renderCart();
       updateBadge();
       handleReturn();
-      // the original's card appears from its public release (status comes from the server's clock)
-      if (data.original) {
-        fetch("/api/original", { cache: "no-store" })
-          .then(function (r) { return r.json(); })
-          .then(function (s) { if (s && s.state) { ORIGINAL_STATE = s; renderShop(); } })
-          .catch(function () {});
-      }
     })
     .catch(function () {
       var grid = el("shop-grid");
