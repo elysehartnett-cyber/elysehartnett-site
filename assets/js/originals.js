@@ -47,15 +47,6 @@
       : '<p class="shop-error">No originals are available right now. Join the studio list below to see the next one first.</p>';
   }
 
-  // "Join the studio list" jumps to the sign-up in the footer and puts the cursor in it
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-focus-signup]"); if (!t) return;
-    var f = el("f-email"); if (!f) return;
-    e.preventDefault();
-    f.scrollIntoView({ behavior: "smooth", block: "center" });
-    setTimeout(function () { f.focus({ preventScroll: true }); }, 450);
-  });
-
   fetch("/products.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
